@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SwitchPage — B2B SaaS Comparison Pages Built to Convert</title>
+  <meta name="description" content="8 revenue-ready competitor comparison and alternative pages delivered in 7 days. Flat $1,200 sprint, 100% async, backed by live public product data." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --accent: #4f46e5;
+      --accent-dark: #4338ca;
+      --accent-soft: #eef2ff;
+      --green-bg: #d1fae5;
+      --green-ink: #065f46;
+      --radius: 14px;
+      --max-w: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #ffffff !important;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--accent); }
+    .hero {
+      padding: 72px 0 60px;
+      background: radial-gradient(circle at top right, #eef2ff 0%, #ffffff 48%);
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      max-width: 820px;
+    }
+    .hero p.lead {
+      margin: 0 0 28px;
+      font-size: clamp(17px, 2vw, 20px);
+      color: var(--muted);
+      max-width: 680px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface); }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      font-size: 13.5px;
+      color: var(--subtle);
+      font-weight: 500;
+    }
+    .trust-strip span::before {
+      content: "✓";
+      color: #10b981;
+      font-weight: 800;
+      margin-right: 7px;
+    }
+    section.block {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section.block.surface { background: var(--surface); }
+    .sec-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    section.block h2.sec-title {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3.2vw, 36px);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+    .sec-lead {
+      margin: 0 0 34px;
+      color: var(--muted);
+      font-size: 16.5px;
+      max-width: 680px;
+    }
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .example-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .example-card:hover {
+      border-color: #c7d2fe;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .pair-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .wave-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--subtle);
+      background: var(--surface-alt);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .wave-tag.wave-2 {
+      background: var(--green-bg);
+      color: var(--green-ink);
+    }
+    .example-card h3 {
+      margin: 0 0 8px;
+      font-size: 17.5px;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+    .example-card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+      flex: 1 1 auto;
+    }
+    .open-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .step-card h3 { margin: 0 0 8px; font-size: 18px; }
+    .step-card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 880px;
+    }
+    .price-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .price-card.featured {
+      border-color: #a5b4fc;
+      box-shadow: 0 16px 36px rgba(79, 70, 229, 0.08);
+    }
+    .plan-tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .price-card h3 { margin: 0 0 10px; font-size: 22px; }
+    .price-amount {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+    .price-amount span {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+    .price-desc { color: var(--muted); font-size: 14.5px; margin: 0 0 20px; }
+    .price-card ul {
+      margin: 0 0 24px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      flex: 1 1 auto;
+    }
+    .price-card li { margin-bottom: 9px; }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 800px;
+    }
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      padding: 0 22px;
+    }
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 0;
+      font-weight: 600;
+      font-size: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      color: var(--accent);
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    .faq-answer {
+      border-top: 1px solid var(--surface-alt);
+      padding: 14px 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .faq-answer p { margin: 0; }
+    .cta-wrap { padding: 68px 0; }
+    .cta-box {
+      border-radius: 22px;
+      padding: 50px 36px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: #ffffff;
+      text-align: center;
+    }
+    .cta-box h2 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 3.2vw, 38px);
+      letter-spacing: -0.025em;
+    }
+    .cta-box p.sub {
+      margin: 0 auto 26px;
+      max-width: 620px;
+      color: #cbd5e1;
+      font-size: 16.5px;
+    }
+    .contact-callout {
+      margin: 0 auto;
+      max-width: 620px;
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      font-size: 15px;
+    }
+    .contact-note {
+      margin: 14px 0 0;
+      color: #94a3b8;
+      font-size: 13.5px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 820px) {
+      .steps-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .cta-box { padding: 36px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="#top"><span class="logo-dot"></span>SwitchPage</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#examples">Live Examples (15)</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#contact">Get 8 Angles</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">B2B SaaS Comparison Page Studio · 100% Async</div>
+        <h1>Turn competitor search traffic into pipeline.</h1>
+        <p class="lead">
+          8 revenue-ready <strong>"vs"</strong> and <strong>"Alternative to X"</strong> pages built strictly from live product &amp; pricing facts — delivered in 7 days for a flat $1,200. Zero fluff, zero sales calls.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#examples">Inspect 15 live drafts</a>
+          <a class="btn btn-secondary" href="#pricing">View Sprint Pricing</a>
+        </div>
+        <div class="trust-strip">
+          <span>Verified public product &amp; pricing data</span>
+          <span>Honest "When competitor still wins" caveats</span>
+          <span>HTML + CMS Markdown + FAQPage JSON-LD</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block surface" id="examples">
+      <div class="container">
+        <div class="sec-eyebrow">Live Portfolio</div>
+        <h2 class="sec-title">15 Live B2B SaaS Comparison Drafts</h2>
+        <p class="sec-lead">Click any draft below to inspect the structure, balanced comparison matrix, migration checklist, and structured FAQ schema we ship for clients.</p>
+        <div class="examples-grid">
+          
+            <a class="example-card" href="./cronitor-vs-datadog/index.html">
+              <div class="card-top">
+                <span class="pair-badge">Cronitor (Monitor.io) vs Datadog</span>
+                <span class="wave-tag wave-2">Wave 2 · Bootstrapped</span>
+              </div>
+              <h3>Cronitor (Monitor.io) vs Datadog: $2/Monitor Agent-Ready Monitoring vs Enterprise Observability</h3>
+              <p>Cronitor has evolved into Monitor.io — giving developers and AI agents 93 MCP tools, an open-source CLI, and cron/uptime/API monitoring starting free (or $2/monitor/mo with unlimited users) instead of a multi-SKU enterprise observability contract.</p>
+              <span class="open-link">Inspect live draft →</span>
+            </a>
+            <a class="example-card" href="./helpspace-vs-zendesk/index.html">
+              <div class="card-top">
+                <span class="pair-badge">HelpSpace vs Zendesk</span>
+                <span class="wave-tag wave-2">Wave 2 · Bootstrapped</span>
+              </div>
+              <h3>HelpSpace vs Zendesk: Simple, Clutter-Free Support vs Enterprise CX Complexity</h3>
+              <p>Small and mid-sized teams don&#x27;t always want enterprise ticketing bloat. Compare HelpSpace&#x27;s calm, German-built shared inbox, tasks, and knowledge base against Zendesk&#x27;s expansive omnichannel AI and voice suite.</p>
+              <span class="open-link">Inspect live draft →</span>
+            </a>
+            <a class="example-card" href="./noticeable-vs-launchnotes/index.html">
+              <div class="card-top">
+                <span class="pair-badge">Noticeable vs LaunchNotes</span>
+                <span class="wave-tag wave-2">Wave 2 · Bootstrapped</span>
+              </div>
+              <h3>Noticeable vs LaunchNotes: Fast, Flat-Priced Changelogs vs $799/mo Enterprise Release Ops</h3>
+              <p>Over 2,000 teams (from startups to IBM and Wistia) use Noticeable to ship in-app widgets, public changelogs, and release emails in one afternoon — without committing to LaunchNotes&#x27; enterprise pricing starting at $799/month billed annually.</p>
+              <span class="open-link">Inspect live draft →</span>
+            </a>
+            <a class="example-card" href="./pirsch-vs-google-analytics/index.html">
+              <div class="card-top">
+                <span class="pair-badge">Pirsch vs Google Analytics</span>
+                <span class="wave-tag wave-2">Wave 2 · Bootstrapped</span>
+              </div>
+              <h3>Pirsch vs Google Analytics: Open-Source German Privacy vs Free Complexity</h3>
+              <p>Want to drop cookie banners without losing funnels, A/B tests, or session summaries? Compare Pirsch&#x27;s German-hosted, cookie-free analytics (from $6/mo with a 30-day no-card trial) against Google Analytics.</p>
+              <span class="open-link">Inspect live draft →</span>
+            </a>
+            <a class="example-card" href="./savvycal-vs-calendly/index.html">
+              <div class="card-top">
+                <span class="pair-badge">SavvyCal vs Calendly</span>
+                <span class="wave-tag wave-2">Wave 2 · Bootstrapped</span>
+              </div>
+              <h3>SavvyCal vs Calendly: Recipient-First Calendar Overlay vs All-in-One Meeting Recaps</h3>
+              <p>Tired of the stiff &#x27;click-a-day, click-a-time&#x27; booking grid? Compare SavvyCal&#x27;s week-view calendar overlay and focus-time controls ($10/user/mo annual) against Calendly&#x27;s broader meeting-prep, Notetaker, and follow-up suite.</p>
+              <span class="open-link">Inspect live draft →</span>
+            </a>
+            <a class="example-card" href="./cal-com-vs-calendly/index.html">
+              <div class="card-top">
+                <span class="pair-badge">Cal.com vs Calendly</span>
+                <span class="wave-tag">Wave 1</span>
+              </div>
+              <h3>Cal.com vs Calendly: Developer-Friendly Scheduling vs All-in-One Meeting Recaps</h3>
+              <p>Both tools eliminate the back-and-forth of booking meetings. The decision comes down to whether you want unlimited free individual scheduling with deep API and agent workflows (Cal.com), or an integrated meeting-prep, Notetaker, and follow-up suite (Calendly).</p>
+              <span class="open-link">Inspect live draft →</span>
+            </a>
+            <a class="example-card" href="./checkly-vs-datadog/index.html">
+              <div class="card-top">
+                <span class="pair-badge">Checkly vs Datadog</span>
+                <span class="wave-tag">Wave 1</span>
+              </div>
+              <h3>Checkly vs Datadog: Developer &amp; Agent Monitoring-as-Code vs Full Observability Suite</h3>
+              <p>Not every engineering team needs a sprawling multi-module observability bill just to catch broken checkouts and failing APIs. Compare Checkly&#x27;s JS/TS/Terraform synthetic monitoring against Datadog&#x27;s enterprise observability and security platform.</p>
+              <span class="open-link">Inspect live draft →</span>
+            </a>
+            <a class="example-card" href="./documenso-vs-docusign/index.html">
+              <div class="card-top">
+                <span class="pair-badge">Documenso vs DocuSign</span>
+                <span class="wave-tag">Wave 1</span>
+              </div>
+              <h3>Documenso vs DocuSign: Open-Source Control vs Enterprise Agreement Management</h3>
+              <p>Both platforms handle digital signatures and signing workflows. The core trade-off is whether you want an open-source, self-hostable DocuSign alternative with transparent team pricing, or Docusign&#x27;s expansive AI-powered Intelligent Agreement Management (IAM) suite.</p>
+              <span class="open-link">Inspect live draft →</span>
+            </a>
+            <a class="example-card" href="./fathom-analytics-vs-google-analytics/index.html">
+              <div class="card-top">
+                <span class="pair-badge">Fathom Analytics vs Google Analytics</span>
+                <span class="wave-tag">Wave 1</span>
+              </div>
+              <h3>Fathom Analytics vs Google Analytics: Privacy-First Clarity vs Free Complexity</h3>
+              <p>Over 1,000,000 websites trust Fathom for fast, cookieless analytics with zero cookie banners and built-in AI traffic tracking. Here is an honest look at when paying from $15/mo beats using Google Analytics for free.</p>
+              <span class="open-link">Inspect live draft →</span>
+            </a>
+            <a class="example-card" href="./featurebase-vs-canny/index.html">
+              <div class="card-top">
+                <span class="pair-badge">Featurebase vs Canny</span>
+                <span class="wave-tag">Wave 1</span>
+              </div>
+              <h3>Featurebase vs Canny: Unified AI Help Desk + Feedback vs Revenue-Linked Feedback Portal</h3>
+              <p>Canny focuses sharply on capturing and prioritizing customer feedback tied to revenue. Featurebase combines feedback/product signals with a full omnichannel AI support desk (including Fibi AI Agent at $0.49 per full resolution).</p>
+              <span class="open-link">Inspect live draft →</span>
+            </a>
+            <a class="example-card" href="./formbricks-vs-qualtrics/index.html">
+              <div class="card-top">
+                <span class="pair-badge">Formbricks vs Qualtrics</span>
+                <span class="wave-tag">Wave 1</span>
+              </div>
+              <h3>Formbricks vs Qualtrics: Own Your Experience Data vs Enterprise XM Cloud</h3>
+              <p>When customer feedback becomes fuel for AI, where it lives matters. Compare Formbricks&#x27; open-source, self-hosted Experience Suite (unlimited seats, your database, your approved AI models) against Qualtrics&#x27; cloud XM Data &amp; AI Platform.</p>
+              <span class="open-link">Inspect live draft →</span>
+            </a>
+            <a class="example-card" href="./plain-vs-zendesk/index.html">
+              <div class="card-top">
+                <span class="pair-badge">Plain vs Zendesk</span>
+                <span class="wave-tag">Wave 1</span>
+              </div>
+              <h3>Plain vs Zendesk: Slack-First Agentic Support vs Enterprise Omnichannel Suite</h3>
+              <p>B2B software teams like Vercel, Framer, Modal, and n8n run support differently than consumer call centers. Compare Plain&#x27;s human + agent support infrastructure against Zendesk&#x27;s broad ticketing and voice CX suite.</p>
+              <span class="open-link">Inspect live draft →</span>
+            </a>
+            <a class="example-card" href="./plane-vs-jira/index.html">
+              <div class="card-top">
+                <span class="pair-badge">Plane vs Jira</span>
+                <span class="wave-tag">Wave 1</span>
+              </div>
+              <h3>Plane vs Jira: Air-Gapped &amp; AI-Native Simplicity vs Atlassian&#x27;s Ecosystem</h3>
+              <p>Both platforms now pair project tracking with AI agents. The key distinction: Plane delivers Projects, Wiki, and AI across cloud, self-hosted, on-prem, and air-gapped environments starting at $6/seat/mo, while Jira anchors Atlassian&#x27;s Teamwork Graph across 85% of the Fortune 500.</p>
+              <span class="open-link">Inspect live draft →</span>
+            </a>
+            <a class="example-card" href="./resend-vs-sendgrid/index.html">
+              <div class="card-top">
+                <span class="pair-badge">Resend vs SendGrid</span>
+                <span class="wave-tag">Wave 1</span>
+              </div>
+              <h3>Resend vs SendGrid: Modern Developer Email API vs Twilio&#x27;s Enterprise Stack</h3>
+              <p>Now that SendGrid lives inside Twilio.com, engineering teams evaluating email infrastructure face a clear choice: a focused, developer-first email platform built around React Email and clean APIs, or an all-in-one CPaaS suite delivering 200B+ emails a month.</p>
+              <span class="open-link">Inspect live draft →</span>
+            </a>
+            <a class="example-card" href="./tally-vs-typeform/index.html">
+              <div class="card-top">
+                <span class="pair-badge">Tally vs Typeform</span>
+                <span class="wave-tag">Wave 1</span>
+              </div>
+              <h3>Tally vs Typeform: Unlimited Free Forms vs AI-Driven Lead &amp; Research Automation</h3>
+              <p>Both tools connect to MCP-ready AI assistants and build sleek, logic-powered forms. The real choice is Tally&#x27;s generous free-forever, doc-style form builder versus Typeform&#x27;s higher-priced growth automation, enrichment, and AI-moderated research suite.</p>
+              <span class="open-link">Inspect live draft →</span>
+            </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="how-it-works">
+      <div class="container">
+        <div class="sec-eyebrow">Async Workflow</div>
+        <h2 class="sec-title">From kickoff to CMS-ready pages in 7 days</h2>
+        <p class="sec-lead">Built for busy SaaS founders and growth leads who want high-intent BOFU coverage without adding meetings to their calendar.</p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Pick your 8 competitors</h3>
+            <p>We map the highest-intent <code>vs</code> and <code>alternative</code> gaps on your domain. Confirm your list, differentiators, and CMS in a 2-minute reply.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Fact-checked production</h3>
+            <p>We audit live product/pricing pages and real buyer switching discussions (including Hacker News), crafting honest matrices that earn reader trust.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Drop into your CMS &amp; rank</h3>
+            <p>Receive clean HTML (no draft banners), YAML-frontmatter Markdown for Webflow/Framer/Next.js/WordPress, and validated <code>FAQPage</code> JSON-LD.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block surface" id="pricing">
+      <div class="container">
+        <div class="sec-eyebrow">Simple Pricing</div>
+        <h2 class="sec-title">No retainers required to start</h2>
+        <p class="sec-lead">Start with a single 8-page sprint. Standard USD invoicing (50/50 kickoff option available for your first sprint) or card payment.</p>
+        <div class="pricing-grid">
+          <div class="price-card featured">
+            <div class="plan-tag">Most Popular · One-Time</div>
+            <h3>BOFU Sprint</h3>
+            <div class="price-amount">$1,200 <span>/ flat</span></div>
+            <p class="price-desc">Everything needed to launch your core competitor comparison hub in 7 days.</p>
+            <ul>
+              <li><strong>8 comparison / alternative pages</strong> tailored to your top competitors</li>
+              <li>Standalone production HTML + CMS-ready Markdown (YAML frontmatter)</li>
+              <li>Validated <code>FAQPage</code> JSON-LD schema for every page</li>
+              <li>Honest "When [Competitor] still wins" section for buyer credibility</li>
+              <li>1 full revision round, delivered 100% asynchronously</li>
+            </ul>
+            <a class="btn btn-primary" href="#contact" style="text-align:center;">Request 8 competitor angles</a>
+          </div>
+          <div class="price-card">
+            <div class="plan-tag">Ongoing · Cancel Anytime</div>
+            <h3>Monthly Refresh &amp; Growth</h3>
+            <div class="price-amount">$750 <span>/ month</span></div>
+            <p class="price-desc">Keep winning comparison keywords as competitor pricing and features evolve.</p>
+            <ul>
+              <li><strong>4 new BOFU pages</strong> every month (competitors, use-cases, migrations)</li>
+              <li>Monthly pricing &amp; feature changelog refresh across all live pages</li>
+              <li>Fresh buyer switching-theme summary from public discussions</li>
+              <li>Same clean HTML + Markdown + JSON-LD delivery bundle</li>
+              <li>Month-to-month, zero lock-in</li>
+            </ul>
+            <a class="btn btn-secondary" href="#contact" style="text-align:center;">Ask about monthly coverage</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="container">
+        <div class="sec-eyebrow">FAQ</div>
+        <h2 class="sec-title">Common questions from SaaS founders</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do you make sure comparison pages stay factual and trustworthy?</summary>
+            <div class="faq-answer">
+              <p>Every page is built strictly from verified public product and pricing pages — never invented prices or fake customer quotes. Each comparison also includes an honest "When [Competitor] is still the better fit" box, which dramatically improves B2B buyer trust.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Do we need to book a discovery call?</summary>
+            <div class="faq-answer">
+              <p>No. The entire sprint runs asynchronously over email or DM. You confirm your 8 competitors and product differentiators in a 2-minute reply, and we deliver all 8 pages in 7 days (with a quick Loom walkthrough available if helpful).</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What file formats do we receive?</summary>
+            <div class="faq-answer">
+              <p>You receive a clean ZIP containing production HTML (draft banner removed), CMS-ready Markdown with YAML frontmatter (title, meta description, slug, target keyword), validated <code>faq_schema.json</code> files, and import notes for Webflow, Framer, Next.js, Ghost, and WordPress.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can we pay by USD invoice or split payment for the first sprint?</summary>
+            <div class="faq-answer">
+              <p>Yes. For your first sprint together, you can choose either $1,200 upfront or 50% ($600) to kick off and 50% ($600) on delivery via standard USD invoice (ACH/Wire/Wise/Payoneer) or card payment.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-wrap" id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready to capture "Alternative to X" buyers?</h2>
+          <p class="sub">Get a free shortlist of the 8 highest-intent competitor comparison angles for your SaaS — even if your team writes them in-house.</p>
+          
+          <p class="contact-callout">
+            <strong>How to get started:</strong> Reply directly to the DM or email where you received your custom comparison draft.
+            We'll send your <strong>8 prioritized competitor angles</strong> within 24 hours — zero calls required.
+          </p>
+        
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>SwitchPage — B2B SaaS BOFU Comparison Page Studio</span>
+      <span>15 live comparison draft(s) · 100% async delivery</span>
+    </div>
+  </footer>
+</body>
+</html>

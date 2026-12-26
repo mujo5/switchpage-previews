@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkly vs Datadog: Monitoring as Code vs Enterprise Observability</title>
+  <meta name="description" content="Compare Checkly vs Datadog on monitoring-as-code (JS/TS, Terraform, Pulumi), Playwright browser checks, MCP/CLI agents, transparent pricing, and full-stack observability." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --accent: #006ef0;
+      --accent-dark: #0058c0;
+      --accent-soft: #ebf3fe;
+      --accent-border: #c2dcfb;
+      --hero-glow: #f0f6fe;
+      --pos: #065f46;
+      --pos-bg: #d1fae5;
+      --pos-dot: #10b981;
+      --neu: #92400e;
+      --neu-bg: #fef3c7;
+      --neu-dot: #f59e0b;
+      --neg: #991b1b;
+      --neg-bg: #fee2e2;
+      --neg-dot: #ef4444;
+      --radius: 14px;
+      --max-w: 1040px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .preview-bar {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 13px;
+      padding: 10px 20px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .pb-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pb-left strong { color: #ffffff; }
+    .pb-left span.tag {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+    .pb-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pb-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+    .pb-btn-copy {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+    .pb-btn-copy:hover { background: #334155; }
+    .pb-btn-cta {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .pb-btn-cta:hover { background: var(--accent-dark); }
+    .pb-btn-ghost {
+      color: #cbd5e1;
+      border-color: #334155;
+      background: transparent;
+    }
+    .pb-btn-ghost:hover { color: #ffffff; border-color: #64748b; }
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header.site-nav {
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.96);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+    }
+    .brand-pair {
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .brand-pair .brand-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      background: var(--accent);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .brand-pair .vs-sep {
+      color: var(--ink-subtle);
+      font-weight: 500;
+      margin: 0 6px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .hero {
+      padding: 56px 0 42px;
+      background: radial-gradient(circle at top right, var(--hero-glow) 0%, var(--bg) 52%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(30px, 4.5vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 840px;
+    }
+    .hero-sub {
+      margin: 0 0 24px;
+      font-size: 18px;
+      color: var(--ink-muted);
+      max-width: 720px;
+      line-height: 1.55;
+    }
+    .hero-meta {
+      font-size: 13px;
+      color: var(--ink-subtle);
+      margin-bottom: 30px;
+    }
+    .tldr-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 8px;
+    }
+    .tldr-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      background: var(--bg);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .tldr-card.recommended {
+      border-color: var(--accent-border);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+    .tldr-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--ink-subtle);
+    }
+    .tldr-card.recommended .tldr-label { color: var(--accent); }
+    .tldr-card h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .tldr-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+    .tldr-card li { margin-bottom: 8px; }
+    .tldr-card li:last-child { margin-bottom: 0; }
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section.block.surface { background: var(--surface); }
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    section.block h2.section-title {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 32px);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .section-lead {
+      margin: 0 0 28px;
+      color: var(--ink-muted);
+      font-size: 16px;
+      max-width: 720px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      text-align: left;
+    }
+    table.compare-table thead th {
+      padding: 16px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    table.compare-table thead th.col-pros {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+    }
+    table.compare-table tbody th,
+    table.compare-table tbody td {
+      padding: 18px 20px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+      font-size: 14.5px;
+    }
+    table.compare-table tbody tr:last-child th,
+    table.compare-table tbody tr:last-child td { border-bottom: none; }
+    .col-feat { width: 24%; }
+    .col-pros { width: 38%; background: var(--hero-glow); }
+    .col-comp { width: 38%; }
+    .feat-name { font-weight: 600; color: var(--ink); }
+    .cell-wrap p { margin: 8px 0 0; color: var(--ink-muted); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .pill-pos { background: var(--pos-bg); color: var(--pos); }
+    .pill-pos::before { background: var(--pos-dot); }
+    .pill-neu { background: var(--neu-bg); color: var(--neu); }
+    .pill-neu::before { background: var(--neu-dot); }
+    .pill-neg { background: var(--neg-bg); color: var(--neg); }
+    .pill-neg::before { background: var(--neg-dot); }
+    .calc-card {
+      border: 1px solid var(--accent-border);
+      border-radius: 16px;
+      background: var(--bg);
+      padding: 28px;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
+    }
+    .calc-control-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .calc-control { margin-bottom: 18px; }
+    .calc-control label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .calc-control input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .calc-control select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 14px;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .calc-toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-bottom: 20px;
+    }
+    .calc-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .calc-check input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 6px;
+    }
+    .calc-stat {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: var(--surface);
+    }
+    .calc-stat.accent-stat {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .calc-stat.savings-stat {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+    .calc-stat-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-subtle);
+    }
+    .calc-stat.accent-stat .calc-stat-lbl { color: var(--accent); }
+    .calc-stat.savings-stat .calc-stat-lbl { color: var(--pos); }
+    .calc-stat-val {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 4px 0 2px;
+      color: var(--ink);
+    }
+    .calc-stat-sub { font-size: 12.5px; color: var(--ink-muted); }
+    .calc-disclaimer {
+      margin: 16px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      padding: 24px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .reason-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.015em;
+    }
+    .reason-card p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+    .reason-meta {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+    .honest-box {
+      border: 1px solid #fde68a;
+      background: #fffbeb;
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .honest-box h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: #78350f;
+    }
+    .honest-box p.intro {
+      margin: 0 0 14px;
+      color: #92400e;
+      font-size: 15px;
+    }
+    .honest-box ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #451a03;
+      font-size: 15px;
+    }
+    .honest-box li { margin-bottom: 8px; }
+    .honest-box li:last-child { margin-bottom: 0; }
+    .migration-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .migration-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      background: var(--bg);
+    }
+    .mig-index {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .mig-body { flex: 1 1 auto; }
+    .mig-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .mig-head h3 { margin: 0; font-size: 17px; }
+    .est-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-subtle);
+      background: var(--surface-alt);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .mig-body p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 820px;
+    }
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      padding: 0 22px;
+    }
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 0;
+      font-weight: 600;
+      font-size: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    .faq-answer {
+      padding: 14px 0 18px;
+      color: var(--ink-muted);
+      font-size: 15px;
+      border-top: 1px solid var(--surface-alt);
+    }
+    .faq-answer p { margin: 0; }
+    .cta-section {
+      padding: 64px 0;
+      background: var(--bg);
+    }
+    .cta-box {
+      border-radius: 20px;
+      padding: 44px 36px;
+      background: linear-gradient(135deg, #0f172a 0%, var(--accent-dark) 100%);
+      color: #ffffff;
+      text-align: center;
+    }
+    .cta-box h2 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: -0.025em;
+    }
+    .cta-box p {
+      margin: 0 auto 28px;
+      max-width: 600px;
+      color: #e2e8f0;
+      font-size: 16px;
+    }
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-primary {
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .btn-primary:hover { background: #f1f5f9; transform: translateY(-1px); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.22); }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0;
+      font-size: 13px;
+      color: var(--ink-subtle);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (max-width: 780px) {
+      .tldr-grid, .reasons-grid, .calc-control-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .migration-item { flex-direction: column; gap: 10px; }
+      .cta-box { padding: 34px 22px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Checkly cost compared to Datadog?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Checkly offers a free-forever Hobby plan and modular packages. According to checklyhq.com/pricing, Detect starts at $24/month (Starter) and $64/month (Team) billed annually, with custom Enterprise plans. Datadog offers a free trial with 20+ separately metered products across observability and security."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Checkly bill Playwright Check Suites?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Checkly's pricing FAQ states Playwright Check Suites consume one browser check run for every 30 seconds they run (for example, a 45-second suite consumes 2 runs)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What uptime monitor types does Checkly support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Checkly lists eight uptime monitor types: URL, TCP, DNS, ICMP, SSL, gRPC, and Traceroute monitors, plus passive Heartbeats for cron jobs and pipelines like nightly ETLs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Checkly be operated by AI coding agents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Checkly provides an MCP server and CLI so AI agents and coding assistants can create and manage monitors, heartbeat checks, browser tests, alerts, and status pages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is Datadog still the better choice than Checkly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Datadog is the better choice when you need an integrated full-stack observability and security suite (Logs, APM, Workload Protection, CI visibility, LLM Observability) rather than a dedicated synthetic monitoring and active reliability layer."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="preview-bar">
+    <div class="pb-inner">
+      <div class="pb-left">
+        <span class="tag">Draft Preview</span>
+        Custom comparison built for <strong>Checkly</strong>
+      </div>
+      <div class="pb-actions">
+        <button type="button" id="copy-md-btn" class="pb-btn pb-btn-copy">Copy Markdown</button>
+        <a class="pb-btn pb-btn-cta" href="../index.html#pricing">Get 8 Pages ($1,200)</a>
+        <a class="pb-btn pb-btn-ghost" href="../index.html#examples">All Examples</a>
+      </div>
+    </div>
+  </div>
+  <template id="cms-markdown-payload">---
+title: &quot;Checkly vs Datadog: Monitoring as Code vs Enterprise Observability&quot;
+description: &quot;Compare Checkly vs Datadog on monitoring-as-code (JS/TS, Terraform, Pulumi), Playwright browser checks, MCP/CLI agents, transparent pricing, and full-stack observability.&quot;
+slug: &quot;checkly-vs-datadog&quot;
+target_keyword: &quot;Checkly vs Datadog&quot;
+---
+
+# Checkly vs Datadog: Developer &amp; Agent Monitoring-as-Code vs Full Observability Suite
+
+Not every engineering team needs a sprawling multi-module observability bill just to catch broken checkouts and failing APIs. Compare Checkly&#x27;s JS/TS/Terraform synthetic monitoring against Datadog&#x27;s enterprise observability and security platform.
+
+## TL;DR Verdict
+
+**Choose Checkly if:**
+- You want to write, test, and version monitors as JS/TS, Terraform, or Pulumi and deploy to 20+ global locations with a single command.
+- You run Playwright Check Suites natively to monitor critical user flows (like checkout) alongside URL, TCP, DNS, ICMP, SSL, gRPC, Traceroute, and Heartbeat checks.
+- You want AI agents and coding assistants connected directly via Checkly&#x27;s MCP server or CLI to own tests, monitors, alerts, and status pages.
+- You prefer a free-forever Hobby plan and modular Detect pricing (Starter $24/mo, Team $64/mo billed annually) instead of navigating dozens of observability add-ons.
+
+**Choose Datadog if:**
+- You need unified infrastructure, APM, Log Management, security/Workload Protection, CI visibility, and LLM Observability in one platform.
+- You value analyst recognition including 2026 Gartner Magic Quadrant Leader placements (Observability, Cloud &amp; AI FinMgmt, Observability Pipelines) and The Forrester Wave: AIOps Platforms, Q4 2026.
+- Your organization standardizes on Datadog dashboards, role/audit trails, and multi-year enterprise volume discounts across hundreds of production services.
+
+## Checkly vs Datadog: Comparison Matrix
+
+| Feature / Category | Checkly | Datadog |
+| :--- | :--- | :--- |
+| **Core Focus** | Synthetic monitoring, uptime checks, Playwright Check Suites, status pages, and AI-powered root cause analysis built for developers and agents. | Integrated platform spanning Infrastructure, APM, Logs, Security, Feature Flags, Error Tracking, Product Analytics, Incident Response, and LLM Observability. |
+| **Monitoring as Code** | Write, test, and version monitors directly in JS/TS, Terraform, or Pulumi and deploy to 20+ global locations with one command. | Broad integrations, dashboards, and low-code App Builder / code-first Apps alongside standard enterprise APIs and automation. |
+| **Playwright &amp; Check Coverage** | Native Playwright Check Suites (30s = 1 run) with custom dependencies &amp; shared storage state, plus 8 uptime monitor types (URL, TCP, DNS, ICMP, SSL, gRPC, Traceroute, Heartbeats). | Offers Continuous Testing and Test Optimization modules inside its broader platform — review module-level pricing on datadoghq.com/pricing. |
+| **AI Agent &amp; MCP Workflow** | Connect any AI agent or coding assistant via Checkly&#x27;s MCP server or CLI to create API monitors, heartbeat checks, and Playwright browser checks in minutes. | Supports building Apps with Claude, Codex, Cursor, or Bits Code using native Datadog roles, permissions, and audit trails. |
+| **Pricing Entry &amp; Transparency** | Free-forever Hobby plan (no credit card). Detect billed annually: Starter $24/mo, Team $64/mo, Enterprise custom — upgrade only the packages you need (Detect, Communicate, Resolve). | Free trial available. Pricing spans 20+ separately metered products (per active user, per committer, per host/event) with multi-year volume discounts. |
+| **Logs, APM &amp; Security Depth** | Focused tightly on active testing, uptime, status pages, and faster root-cause triage — not a replacement for deep log lakes or SIEM security. | Leader in 2026 Gartner Magic Quadrant for Observability Platforms and Observability Pipelines, plus Forrester Wave AIOps Q4 2026. |
+
+## Why Teams Switch from Datadog to Checkly
+
+### 1. Keep monitoring inside your repo with JS/TS, Terraform, or Pulumi
+
+Engineers version monitors alongside application code rather than clicking through complex GUI forms, deploying checks to 20+ global locations with a single command.
+
+&gt; *Verified on checklyhq.com homepage.*
+
+### 2. Run real Playwright Check Suites natively
+
+Teams already maintaining Playwright tests can reuse them directly for production synthetic monitoring with custom dependencies and shared storage state — billed predictably (one run per 30 seconds).
+
+&gt; *Verified on checklyhq.com/pricing FAQ.*
+
+### 3. Built from the ground up for AI coding agents
+
+Through Checkly&#x27;s MCP server and CLI, agents can create URL monitors across API routes, add ETL heartbeat checks, or spin up checkout browser checks directly from a prompt.
+
+&gt; *Verified on checklyhq.com homepage.*
+
+### 4. Modular, predictable pricing without full-suite bloat
+
+Start free across Detect, Communicate, and Resolve, then upgrade only the modules you need (Detect Starter $24/mo, Team $64/mo billed annually) instead of layering synthetic checks onto a multi-SKU enterprise observability contract.
+
+&gt; *Verified on checklyhq.com/pricing vs modular SKU menu on datadoghq.com/pricing.*
+
+## When Datadog Is Still the Better Fit
+
+- **End-to-end observability + security in one glass pane:** If you need deep APM traces, massive Log Management, Workload Protection, Code Coverage, CI visibility, and LLM Observability correlated inside a single tool, Datadog covers the full stack.
+- **Enterprise analyst validation &amp; multi-year scale:** Large organizations often standardize on Datadog following its 2026 Gartner Magic Quadrant Leader positions and Forrester Wave AIOps Q4 2026 Leader ranking.
+- **Low-code internal app ecosystem:** Datadog&#x27;s App Builder and code-first Apps let platform teams embed custom operational apps directly inside existing dashboards with unified RBAC and audit trails.
+
+## 3-Step Migration Checklist
+
+1. **Create a free Checkly account &amp; connect GitHub/GitLab (15 min):** Sign up on Checkly&#x27;s free Hobby plan (no credit card required) with GitHub, GitLab, or email and install the CLI or MCP server in your repo.
+2. **Codify API, heartbeat &amp; Playwright checkout checks (1 afternoon):** Mirror your highest-priority uptime monitors (URL, SSL, gRPC, Heartbeats) and Playwright critical-flow suites as JS/TS, Terraform, or Pulumi across 20+ global locations.
+3. **Validate alert routing and trim overlapping synthetic SKUs (1 week):** Confirm Slack/incident alerts fire accurately on test failures, add Checkly status pages if needed, and remove redundant synthetic monitoring spend from your Datadog bill.
+
+## Frequently Asked Questions
+
+### How much does Checkly cost compared to Datadog?
+
+Checkly offers a free-forever Hobby plan and modular packages. According to checklyhq.com/pricing, Detect starts at $24/month (Starter) and $64/month (Team) billed annually, with custom Enterprise plans. Datadog offers a free trial with 20+ separately metered products across observability and security.
+
+### How does Checkly bill Playwright Check Suites?
+
+Checkly&#x27;s pricing FAQ states Playwright Check Suites consume one browser check run for every 30 seconds they run (for example, a 45-second suite consumes 2 runs).
+
+### What uptime monitor types does Checkly support?
+
+Checkly lists eight uptime monitor types: URL, TCP, DNS, ICMP, SSL, gRPC, and Traceroute monitors, plus passive Heartbeats for cron jobs and pipelines like nightly ETLs.
+
+### Can Checkly be operated by AI coding agents?
+
+Yes. Checkly provides an MCP server and CLI so AI agents and coding assistants can create and manage monitors, heartbeat checks, browser tests, alerts, and status pages.
+
+### When is Datadog still the better choice than Checkly?
+
+Datadog is the better choice when you need an integrated full-stack observability and security suite (Logs, APM, Workload Protection, CI visibility, LLM Observability) rather than a dedicated synthetic monitoring and active reliability layer.
+
+---
+
+## Go from signup to your first check in an afternoon
+
+Start free with GitHub, GitLab, or email — no credit card required. Deploy Playwright and API monitors as code across 20+ global locations.
+
+[View Checkly Pricing](https://www.checklyhq.com/pricing/)
+</template>
+  <script id="preview-bar-script">
+    (function() {
+      var btn = document.getElementById('copy-md-btn');
+      var tpl = document.getElementById('cms-markdown-payload');
+      if (!btn || !tpl) return;
+      btn.addEventListener('click', function() {
+        var text = tpl.content ? tpl.content.textContent : tpl.textContent;
+        function markCopied() {
+          var prev = btn.textContent;
+          btn.textContent = 'Copied ✓';
+          setTimeout(function() { btn.textContent = prev; }, 2400);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(function() {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            markCopied();
+          });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          markCopied();
+        }
+      });
+    })();
+  </script>
+
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <div class="brand-pair"><span class="brand-dot"></span>Checkly<span class="vs-sep">vs</span>Datadog</div>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#matrix">Comparison</a>
+        
+        <a href="#why-switch">Why Switch</a>
+        <a href="#honest-fit">Best Fit</a>
+        <a href="#migration">Migration</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">Synthetic Monitoring · Datadog Alternative</div>
+        <h1>Checkly vs Datadog: Developer &amp; Agent Monitoring-as-Code vs Full Observability Suite</h1>
+        <p class="hero-sub">Not every engineering team needs a sprawling multi-module observability bill just to catch broken checkouts and failing APIs. Compare Checkly&#x27;s JS/TS/Terraform synthetic monitoring against Datadog&#x27;s enterprise observability and security platform.</p>
+        <div class="hero-meta">Draft prepared using live public product &amp; pricing pages (December 2026)</div>
+
+        <div class="tldr-grid">
+          <div class="tldr-card recommended">
+            <div class="tldr-label">TL;DR Verdict</div>
+            <h2>Choose Checkly if…</h2>
+            <ul>
+              <li>You want to write, test, and version monitors as JS/TS, Terraform, or Pulumi and deploy to 20+ global locations with a single command.</li>
+<li>You run Playwright Check Suites natively to monitor critical user flows (like checkout) alongside URL, TCP, DNS, ICMP, SSL, gRPC, Traceroute, and Heartbeat checks.</li>
+<li>You want AI agents and coding assistants connected directly via Checkly&#x27;s MCP server or CLI to own tests, monitors, alerts, and status pages.</li>
+<li>You prefer a free-forever Hobby plan and modular Detect pricing (Starter $24/mo, Team $64/mo billed annually) instead of navigating dozens of observability add-ons.</li>
+            </ul>
+          </div>
+          <div class="tldr-card">
+            <div class="tldr-label">Honest Alternative</div>
+            <h2>Choose Datadog if…</h2>
+            <ul>
+              <li>You need unified infrastructure, APM, Log Management, security/Workload Protection, CI visibility, and LLM Observability in one platform.</li>
+<li>You value analyst recognition including 2026 Gartner Magic Quadrant Leader placements (Observability, Cloud &amp; AI FinMgmt, Observability Pipelines) and The Forrester Wave: AIOps Platforms, Q4 2026.</li>
+<li>Your organization standardizes on Datadog dashboards, role/audit trails, and multi-year enterprise volume discounts across hundreds of production services.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="matrix">
+      <div class="container">
+        <div class="section-eyebrow">Side-by-Side Breakdown</div>
+        <h2 class="section-title">Checkly vs Datadog: Key Differences</h2>
+        <p class="section-lead">A practical comparison across workflow, pricing structure, developer experience, and team fit — based on publicly verified product details.</p>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th class="col-feat">Feature / Category</th>
+                <th class="col-pros">Checkly</th>
+                <th class="col-comp">Datadog</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+            <tr>
+              <th scope="row" class="col-feat">
+                <div class="feat-name">Core Focus</div>
+              </th>
+              <td class="col-pros">
+                <div class="cell-wrap">
+                  <span class="pill pill-pos">Active reliability</span>
+                  <p>Synthetic monitoring, uptime checks, Playwright Check Suites, status pages, and AI-powered root cause analysis built for developers and agents.</p>
+                </div>
+              </td>
+              <td class="col-comp">
+                <div class="cell-wrap">
+                  <span class="pill pill-pos">Full-stack suite</span>
+                  <p>Integrated platform spanning Infrastructure, APM, Logs, Security, Feature Flags, Error Tracking, Product Analytics, Incident Response, and LLM Observability.</p>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" class="col-feat">
+                <div class="feat-name">Monitoring as Code</div>
+              </th>
+              <td class="col-pros">
+                <div class="cell-wrap">
+                  <span class="pill pill-pos">JS/TS, Terraform, Pulumi</span>
+                  <p>Write, test, and version monitors directly in JS/TS, Terraform, or Pulumi and deploy to 20+ global locations with one command.</p>
+                </div>
+              </td>
+              <td class="col-comp">
+                <div class="cell-wrap">
+                  <span class="pill pill-neu">UI + API / IaC</span>
+                  <p>Broad integrations, dashboards, and low-code App Builder / code-first Apps alongside standard enterprise APIs and automation.</p>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" class="col-feat">
+                <div class="feat-name">Playwright &amp; Check Coverage</div>
+              </th>
+              <td class="col-pros">
+                <div class="cell-wrap">
+                  <span class="pill pill-pos">Native Playwright</span>
+                  <p>Native Playwright Check Suites (30s = 1 run) with custom dependencies &amp; shared storage state, plus 8 uptime monitor types (URL, TCP, DNS, ICMP, SSL, gRPC, Traceroute, Heartbeats).</p>
+                </div>
+              </td>
+              <td class="col-comp">
+                <div class="cell-wrap">
+                  <span class="pill pill-neu">Continuous Testing</span>
+                  <p>Offers Continuous Testing and Test Optimization modules inside its broader platform — review module-level pricing on datadoghq.com/pricing.</p>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" class="col-feat">
+                <div class="feat-name">AI Agent &amp; MCP Workflow</div>
+              </th>
+              <td class="col-pros">
+                <div class="cell-wrap">
+                  <span class="pill pill-pos">MCP + CLI</span>
+                  <p>Connect any AI agent or coding assistant via Checkly&#x27;s MCP server or CLI to create API monitors, heartbeat checks, and Playwright browser checks in minutes.</p>
+                </div>
+              </td>
+              <td class="col-comp">
+                <div class="cell-wrap">
+                  <span class="pill pill-pos">Bits + Agents</span>
+                  <p>Supports building Apps with Claude, Codex, Cursor, or Bits Code using native Datadog roles, permissions, and audit trails.</p>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" class="col-feat">
+                <div class="feat-name">Pricing Entry &amp; Transparency</div>
+              </th>
+              <td class="col-pros">
+                <div class="cell-wrap">
+                  <span class="pill pill-pos">From $0 / $24 / $64</span>
+                  <p>Free-forever Hobby plan (no credit card). Detect billed annually: Starter $24/mo, Team $64/mo, Enterprise custom — upgrade only the packages you need (Detect, Communicate, Resolve).</p>
+                </div>
+              </td>
+              <td class="col-comp">
+                <div class="cell-wrap">
+                  <span class="pill pill-neu">20+ metered SKUs</span>
+                  <p>Free trial available. Pricing spans 20+ separately metered products (per active user, per committer, per host/event) with multi-year volume discounts.</p>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" class="col-feat">
+                <div class="feat-name">Logs, APM &amp; Security Depth</div>
+              </th>
+              <td class="col-pros">
+                <div class="cell-wrap">
+                  <span class="pill pill-neu">Reliability-focused</span>
+                  <p>Focused tightly on active testing, uptime, status pages, and faster root-cause triage — not a replacement for deep log lakes or SIEM security.</p>
+                </div>
+              </td>
+              <td class="col-comp">
+                <div class="cell-wrap">
+                  <span class="pill pill-pos">Enterprise Leader</span>
+                  <p>Leader in 2026 Gartner Magic Quadrant for Observability Platforms and Observability Pipelines, plus Forrester Wave AIOps Q4 2026.</p>
+                </div>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <section class="block surface" id="why-switch">
+      <div class="container">
+        <div class="section-eyebrow">Switching Triggers</div>
+        <h2 class="section-title">Why Teams Switch from Datadog to Checkly</h2>
+        <p class="section-lead">Common operational reasons growing teams re-evaluate Datadog and move to Checkly.</p>
+        <div class="reasons-grid">
+          
+            <article class="card reason-card">
+              <div class="step-num">01</div>
+              <h3>Keep monitoring inside your repo with JS/TS, Terraform, or Pulumi</h3>
+              <p>Engineers version monitors alongside application code rather than clicking through complex GUI forms, deploying checks to 20+ global locations with a single command.</p>
+              <div class="reason-meta">Verified on checklyhq.com homepage.</div>
+            </article>
+            <article class="card reason-card">
+              <div class="step-num">02</div>
+              <h3>Run real Playwright Check Suites natively</h3>
+              <p>Teams already maintaining Playwright tests can reuse them directly for production synthetic monitoring with custom dependencies and shared storage state — billed predictably (one run per 30 seconds).</p>
+              <div class="reason-meta">Verified on checklyhq.com/pricing FAQ.</div>
+            </article>
+            <article class="card reason-card">
+              <div class="step-num">03</div>
+              <h3>Built from the ground up for AI coding agents</h3>
+              <p>Through Checkly&#x27;s MCP server and CLI, agents can create URL monitors across API routes, add ETL heartbeat checks, or spin up checkout browser checks directly from a prompt.</p>
+              <div class="reason-meta">Verified on checklyhq.com homepage.</div>
+            </article>
+            <article class="card reason-card">
+              <div class="step-num">04</div>
+              <h3>Modular, predictable pricing without full-suite bloat</h3>
+              <p>Start free across Detect, Communicate, and Resolve, then upgrade only the modules you need (Detect Starter $24/mo, Team $64/mo billed annually) instead of layering synthetic checks onto a multi-SKU enterprise observability contract.</p>
+              <div class="reason-meta">Verified on checklyhq.com/pricing vs modular SKU menu on datadoghq.com/pricing.</div>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="honest-fit">
+      <div class="container">
+        <div class="section-eyebrow">Balanced Recommendation</div>
+        <h2 class="section-title">When Datadog Is Still the Better Fit</h2>
+        <div class="honest-box">
+          <h3>Keep Datadog on your shortlist if…</h3>
+          <p class="intro">No tool fits every team. Datadog remains a strong choice in these scenarios:</p>
+          <ul>
+            <li><strong>End-to-end observability + security in one glass pane:</strong> If you need deep APM traces, massive Log Management, Workload Protection, Code Coverage, CI visibility, and LLM Observability correlated inside a single tool, Datadog covers the full stack.</li>
+<li><strong>Enterprise analyst validation &amp; multi-year scale:</strong> Large organizations often standardize on Datadog following its 2026 Gartner Magic Quadrant Leader positions and Forrester Wave AIOps Q4 2026 Leader ranking.</li>
+<li><strong>Low-code internal app ecosystem:</strong> Datadog&#x27;s App Builder and code-first Apps let platform teams embed custom operational apps directly inside existing dashboards with unified RBAC and audit trails.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block surface" id="migration">
+      <div class="container">
+        <div class="section-eyebrow">Low-Risk Rollout</div>
+        <h2 class="section-title">3-Step Migration Checklist</h2>
+        <p class="section-lead">Most teams reduce risk by running Checkly alongside Datadog before fully cutting over.</p>
+        <div class="migration-list">
+          
+            <div class="migration-item">
+              <div class="mig-index">Step 1</div>
+              <div class="mig-body">
+                <div class="mig-head">
+                  <h3>Create a free Checkly account &amp; connect GitHub/GitLab</h3>
+                  <span class="est-pill">15 min</span>
+                </div>
+                <p>Sign up on Checkly&#x27;s free Hobby plan (no credit card required) with GitHub, GitLab, or email and install the CLI or MCP server in your repo.</p>
+              </div>
+            </div>
+            <div class="migration-item">
+              <div class="mig-index">Step 2</div>
+              <div class="mig-body">
+                <div class="mig-head">
+                  <h3>Codify API, heartbeat &amp; Playwright checkout checks</h3>
+                  <span class="est-pill">1 afternoon</span>
+                </div>
+                <p>Mirror your highest-priority uptime monitors (URL, SSL, gRPC, Heartbeats) and Playwright critical-flow suites as JS/TS, Terraform, or Pulumi across 20+ global locations.</p>
+              </div>
+            </div>
+            <div class="migration-item">
+              <div class="mig-index">Step 3</div>
+              <div class="mig-body">
+                <div class="mig-head">
+                  <h3>Validate alert routing and trim overlapping synthetic SKUs</h3>
+                  <span class="est-pill">1 week</span>
+                </div>
+                <p>Confirm Slack/incident alerts fire accurately on test failures, add Checkly status pages if needed, and remove redundant synthetic monitoring spend from your Datadog bill.</p>
+              </div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="container">
+        <div class="section-eyebrow">FAQ</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-lead">Quick answers for teams comparing Checkly and Datadog.</p>
+        <div class="faq-list">
+          
+            <details class="faq-item" open>
+              <summary>How much does Checkly cost compared to Datadog?</summary>
+              <div class="faq-answer">
+                <p>Checkly offers a free-forever Hobby plan and modular packages. According to checklyhq.com/pricing, Detect starts at $24/month (Starter) and $64/month (Team) billed annually, with custom Enterprise plans. Datadog offers a free trial with 20+ separately metered products across observability and security.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>How does Checkly bill Playwright Check Suites?</summary>
+              <div class="faq-answer">
+                <p>Checkly&#x27;s pricing FAQ states Playwright Check Suites consume one browser check run for every 30 seconds they run (for example, a 45-second suite consumes 2 runs).</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>What uptime monitor types does Checkly support?</summary>
+              <div class="faq-answer">
+                <p>Checkly lists eight uptime monitor types: URL, TCP, DNS, ICMP, SSL, gRPC, and Traceroute monitors, plus passive Heartbeats for cron jobs and pipelines like nightly ETLs.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Can Checkly be operated by AI coding agents?</summary>
+              <div class="faq-answer">
+                <p>Yes. Checkly provides an MCP server and CLI so AI agents and coding assistants can create and manage monitors, heartbeat checks, browser tests, alerts, and status pages.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>When is Datadog still the better choice than Checkly?</summary>
+              <div class="faq-answer">
+                <p>Datadog is the better choice when you need an integrated full-stack observability and security suite (Logs, APM, Workload Protection, CI visibility, LLM Observability) rather than a dedicated synthetic monitoring and active reliability layer.</p>
+              </div>
+            </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Go from signup to your first check in an afternoon</h2>
+          <p>Start free with GitHub, GitLab, or email — no credit card required. Deploy Playwright and API monitors as code across 20+ global locations.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://www.checklyhq.com/pricing/" target="_blank" rel="noopener noreferrer">View Checkly Pricing</a>
+            <a class="btn btn-secondary" href="https://www.checklyhq.com" target="_blank" rel="noopener noreferrer">Visit checklyhq.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Compiled strictly from public pages on checklyhq.com and datadoghq.com. Verify exact current run allowances and multi-product usage pricing on each vendor&#x27;s pricing page.</div>
+      <div>Prepared by SwitchPage</div>
+    </div>
+  </footer>
+</body>
+</html>
